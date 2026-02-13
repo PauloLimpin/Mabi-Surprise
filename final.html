@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #ffe6f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* CONTAINERS */
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.small { width:85%; max-width:320px; }
+.wide { width:95%; max-width:900px; }
+
+h1 { color:#ff4d88; }
+
+/* PASSWORD PAGE */
+.password-wrapper{
+  display:flex;
+  width:95%;
+  max-width:900px;
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.left-side{
+  flex:1;
+  padding:30px;
+  text-align:center;
+}
+
+.left-side img{
+  width:200px;
+  height:200px;
+  object-fit:cover;
+  border-radius:15px;
+  margin-bottom:15px;
+}
+
+.right-side{
+  flex:1;
+  background:#ffd6e7;
+  padding:30px;
+}
+
+.pass-display{
+  font-size:28px;
+  letter-spacing:10px;
+  margin:15px 0;
+}
+
+.keypad{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.key{
+  background:#ff9ec2;
+  border:none;
+  padding:18px;
+  border-radius:50%;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.delete{background:#ff4d88;color:white;}
+
+/* BUTTONS */
+button {
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+  margin:10px;
+  transition:transform .3s, box-shadow .3s;
+}
+
+button:hover{
+  transform:translateY(-5px);
+  box-shadow:0 8px 15px rgba(0,0,0,.2);
+}
+
+#yesBtn{background:#2ecc71;color:white;}
+#noBtn{background:#aaa;color:white;position:absolute;}
+
+.menu-btn{display:block;width:80%;margin:10px auto;}
+.memories{background:#6fa8ff;color:white;}
+.letter{background:#ff5fa2;color:white;}
+.why{background:#b36bff;color:white;}
+
+.section-page{display:none;}
+
+/* BACK BUTTON */
+.back-btn{
+  position:absolute;
+  left:20px;
+  top:20px;
+  background:#eee;
+  border-radius:20px;
+  padding:8px 15px;
+}
+
+/* MUSIC */
+.music-controls {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 999;
+}
+.music-controls button{
+  margin-left:5px;
+  font-size:14px;
+  padding:8px 14px;
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:20px;
+}
+
+.photo{
+  background:#ddd;
+  aspect-ratio:1/1;
+  border-radius:15px;
+  overflow:hidden;
+  transition:.3s;
+}
+.photo:hover{
+  transform:translateY(-8px);
+  box-shadow:0 10px 15px rgba(0,0,0,.2);
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* LOVE LETTER */
+.letter-box{
+  background:#fff0f5;
+  padding:25px;
+  border-radius:15px;
+  text-align:left;
+  margin-top:20px;
+}
+
+/* REASONS */
+.reasons{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:20px;
+}
+.reason{
+  background:#f3f3f3;
+  padding:15px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.3s;
+  position:relative;
+  text-align:left;
+}
+.reason:hover{
+  transform:translateY(-8px);
+  box-shadow:0 10px 15px rgba(0,0,0,.2);
+}
+.reason-title{
+  font-weight:bold;
+  font-size:16px;
+}
+.reason-content{
+  display:none;
+  margin-top:10px;
+  font-size:14px;
+  line-height:1.4;
+}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  animation:float 6s linear infinite;
+  pointer-events:none;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+.big-heart{
+  font-size:25px;
+  animation:burst 3s linear forwards;
+}
+@keyframes burst{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-300px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop autoplay>
+  <source src="Tahanan.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-controls">
+  <button onclick="toggleMusic()">Music 🎵</button>
+  <button onclick="resetMusic()">Reset</button>
+</div>
+
+<!-- PASSWORD PAGE -->
+<div class="password-wrapper" id="passwordPage">
+  <div class="left-side">
+    <img src="img1.jpg">
+    <h2>HI MY MABI KO!!!</h2>
+    <h3>I hope you will like and appreciate my efforts and gifts!</h3>
+    <h4>tandaan mo, kahit di mo suot promise ring ko...</h4>
+    <h5>i will wait and stay by your side mabi...</h5>
+    <h6>i loveee youuu and imisss youuu sobraa...</h6>
+  </div>
+
+  <div class="right-side">
+    <h2>What is date today<br>mabi ko? (m/d/yr)</h2>
+    <div class="pass-display" id="display">______</div>
+
+    <div class="keypad">
+      <button class="key" onclick="press(1)">1</button>
+      <button class="key" onclick="press(2)">2</button>
+      <button class="key" onclick="press(3)">3</button>
+      <button class="key" onclick="press(4)">4</button>
+      <button class="key" onclick="press(5)">5</button>
+      <button class="key" onclick="press(6)">6</button>
+      <button class="key" onclick="press(7)">7</button>
+      <button class="key" onclick="press(8)">8</button>
+      <button class="key" onclick="press(9)">9</button>
+      <button class="key" onclick="press(0)">0</button>
+      <button class="key delete" onclick="backspace()">⌫</button>
+      <button class="key delete" onclick="clearPass()">C</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 1 -->
+<div class="container small" id="page1" style="display:none;">
+  <h1>Hi mabi! 💖</h1>
+  <p>I have a special question for you...</p>
+  <button onclick="goPage2()">Click Me Mabi ko 💌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container small" id="page2" style="display:none;">
+  <h1>Will you be my Valentine? 🌹</h1>
+  <button id="yesBtn" onclick="goPage3()">YES 😍</button>
+  <button id="noBtn">NO 😢</button>
+</div>
+
+<!-- PAGE 3 MENU -->
+<div class="container wide" id="page3" style="display:none;">
+  <h1>YAYYY! I Love You 💖</h1>
+  <p>I knew you would say YES! 🥰</p>
+
+  <button class="menu-btn memories">Our Memories 📸</button>
+  <button class="menu-btn letter">Love Letter 💌</button>
+  <button class="menu-btn why">Why I Love You ✨</button>
+</div>
+
+<!-- MEMORIES PAGE -->
+<div class="container wide section-page" id="memoriesPage">
+  <button class="back-btn" onclick="backToMenu()">⬅ Back</button>
+  <h1>Our Sweet Memories 📸</h1>
+
+<div class="gallery">
+  <div class="photo"><img src="img1.jpg"></div>
+  <div class="photo"><img src="img2.jpg"></div>
+  <div class="photo"><img src="img3.jpg"></div>
+  <div class="photo"><img src="img4.jpg"></div>
+  <div class="photo"><img src="img5.jpg"></div>
+  <div class="photo"><img src="img6.jpg"></div>
+</div>
+
+
+</div>
+
+<!-- LOVE LETTER PAGE -->
+<div class="container wide section-page" id="letterPage">
+  <button class="back-btn" onclick="backToMenu()">⬅ Back</button>
+  <h1>Love Letter 💌</h1>
+
+  <div class="letter-box">
+    <p>My dearest mabi,</p>
+    <p>alam ko mapapaisip ka nanaman kung bakit lagi pa rin ako nagpaparamdam o kung ano nanaman kailangan ko sayo
+pero sa totoo lang wala akong ineexpect na kapalit, kahit pansinin mo man ako o hindi okay lang. gusto ko lang maramdaman mo na nandito pa rin ako, na hindi ako mapapagod maghintay sayo kaya gumawa ako ng maliit na effort ngayong Valentine’s, sana magustuhan mo kahit papaano.</p>
+      <p>uunahan na kita, hindi ko na alam kung ano na mga ganap mo sa buhay, kung may nakakausap ka na bang iba o ano.
+pero message lang talaga ito for appreciation dahil may nakilala akong katulad mo.</p>
+<p>maraming salamat Mabi,dahil naging bahagi ka ng buhay ko.
+hindi ko man alam kung saan na papunta ang lahat, gusto ko lang malaman mo na naging totoo at espesyal yung pagkakakilala ko sayo.
+hindi man ako palaging nasa tabi mo, nandito lang ako na tahimik na sumusuporta at nagpapasalamat na minsan naging bahagi ako ng mundo mo.</p>
+<p>hindi ko hinihingi na suklian mo lahat ng effort o damdamin ko.
+sapat na sakin na naging inspirasyon ka, na napangiti mo ko sa simpleng paraan at naiparamdam mo kung gaano kasarap mag appreciate ng isang tao nang walang hinihinging kapalit.</p>
+<p>kung sakaling may mga araw na maalala mo ko, sana maalala mo rin na may isang taong naniwala sayo, humanga sayo at naging masaya dahil nakilala ka niya.</p>
+<p>alam mo kahit ganito sitwasyon naten, hindi ko talaga maisip na iwan ka kasi alam ko pagsubok lang to at alam ko kakayanin natin.
+marami na tayo pinagdaanan sa buhay kaya alam ko malalagpasan din natin to.</p>
+<p>alam mo proud ako sayo kasi nakikita ko sayo na may pangarap ka talaga at may direksyon.
+minsan dati hinahanap ko sarili ko doon sa mga pangarap mo pero naiintindihan ko na pangarap mo yun at kailangan mo tahakin mag isa.
+aminado ako na may part na nasaktan ako kasi sa lahat ng dreams ko nandoon ka, tapos minsan hinahanap ko lang sarili ko sa mundo mo pero tinanggap ko rin.</p>
+<p>proud din ako sayo kasi nakikita ko na masaya ka na sa mga bagong kaibigan mo at parang nahanap mo na yung tamang circle para sayo kaya masaya ako para sayo.
+may part lang sakin na napapaisip minsan kung mas mahalaga na sila kaysa sakin pero naiintindihan ko rin at pinipili ko pa rin intindihin ka kaysa magtampo.</p>
+<p>Happy Valentine’s Day, Mabi 🌹</p>
+<p>ingat ka palagi at sana maging masaya ka sa lahat ng ginagawa at pipiliin mo sa buhay.</p>
+<p>nandito lang ako, totoo at hindi nawawala.</p>
+<p>https://drive.google.com/drive/folders/125jnC3kSn60IlVynAHdU6yU9ShjeNY7s?usp=sharing</p>
+    <p>Forever yours only,<br>pomi</p>
+  </div>
+</div>
+
+<!-- WHY I LOVE YOU -->
+<div class="container wide section-page" id="whyPage">
+  <button class="back-btn" onclick="backToMenu()">⬅ Back</button>
+  <h1>Reasons Why I Love You ✨</h1>
+
+  <div class="reasons">
+    <div class="reason" onclick="toggleReason(this)">
+      <div class="reason-title">Tap to open 💜</div>
+      <div class="reason-content">
+        I loveee youuu because ikaw yung taong kahit mapagod man o magsawa na sakin, you still keep giving me a chance. Kasi naniniwala ka na kaya ko magbago, at dahil doon natuto rin akong lumaban at ayusin ang sarili ko. Narealize ko na kung ikaw hindi sumusuko, bakit ako susuko? Kaya kahit mapagod man ako, pipiliin pa rin kitang ayusin at piliin araw-araw.
+      </div>
+    </div>
+    <div class="reason" onclick="toggleReason(this)">
+      <div class="reason-title">Tap to open 💜</div>
+      <div class="reason-content">
+        I loveee youuu because kapag kasama kita, yung presence mo brings comfort and peace to me. Para bang pag magkatabi tayo, ang gaan ng pakiramdam ko at safe na safe ako. Kahit simpleng tulog lang, kwentuhan, o tahimik na magkasama, sobrang saya ko na. Tinetreasure ko bawat segundo na kasama ka kasi hindi ko alam kung kailan ulit magkakaroon ng ganung pagkakataon… kaya minsan gusto kong mag-set ng date natin dahil miss na miss na talaga kita makita.
+      </div>
+    </div>
+    <div class="reason" onclick="toggleReason(this)">
+      <div class="reason-title">Tap to open 💜</div>
+      <div class="reason-content">
+        I loveee youuu because ang cute mo kapag tinatrashtalk moko o kapag nagpipikunan tayo. Kahit simpleng ganun, napapangiti mo ko. Pero gusto ko ring mag-sorry kung may mga pagkakataon na naparamdam kong unsafe ka sa actions o words ko. Hindi ko yun intensyon. Mahal na mahal kita, at ayokong maramdaman mo na hindi ka importante sa’kin.
+      </div>
+    </div>
+    <div class="reason" onclick="toggleReason(this)">
+      <div class="reason-title">Tap to open 💜</div>
+      <div class="reason-content">
+        I love you because meeting you became one of the moments I will always be thankful for. Hindi lahat ng tao dumadaan lang sa buhay na may iniwang marka, pero ikaw… nag-iwan ka ng bahagi na hindi ko makakalimutan. Sa’yo ko naranasan yung saya, kilig, at pag-aalaga na hindi ko akalaing mararamdaman ko. Kahit anong mangyari, nagpapasalamat ako na minsan sa buhay ko, ikaw yung naging pahinga at ligaya ko.
+      </div>
+    </div>
+    <div class="reason" onclick="toggleReason(this)">
+      <div class="reason-title">Tap to open 💜</div>
+      <div class="reason-content">
+        I loveee youu because sa bawat effort, bait, serbisyo, at treat mo, ramdam ko kung gaano ka ka-totoo magmahal. Hindi mo kailangan magpakitang-gilas, kasi sa simpleng paraan mo pa lang, nararamdaman ko na agad. Yung mga maliliit na bagay na ginagawa mo, malaki na para sa’kin. Doon ko nakikita kung gaano kalambing at kabuti yung puso mo.
+      </div>
+    </div>
+    <div class="reason" onclick="toggleReason(this)">
+      <div class="reason-title">Tap to open 💜</div>
+      <div class="reason-content">
+        I love you because you make simple moments feel special and memorable. Kahit walang plano, kahit simpleng usap o magkasama lang tayo, nagiging espesyal siya dahil ikaw yung kasama ko. Yung mga sandaling yun yung gusto kong balikan kapag napapagod ako, kasi doon ko nararamdaman na totoo yung saya. Sa piling mo, kahit ordinaryong araw, nagiging dahilan para ngumiti at magpasalamat ako.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let input="";
+const correct="021426";
+const display=document.getElementById("display");
+
+const page1=document.getElementById("page1");
+const page2=document.getElementById("page2");
+const page3=document.getElementById("page3");
+
+const memoriesPage=document.getElementById("memoriesPage");
+const letterPage=document.getElementById("letterPage");
+const whyPage=document.getElementById("whyPage");
+
+const noBtn=document.getElementById("noBtn");
+const music=document.getElementById("bgMusic");
+
+/* PASSWORD */
+function updateDisplay(){
+  display.textContent=input.padEnd(6,"_");
+}
+function press(num){
+  if(input.length<6){
+    input+=num;
+    updateDisplay();
+  }
+  if(input===correct){
+    document.getElementById("passwordPage").style.display="none";
+    page1.style.display="block";
+  }
+}
+function backspace(){ input=input.slice(0,-1); updateDisplay(); }
+function clearPass(){ input=""; updateDisplay(); }
+
+/* MUSIC */
+function toggleMusic(){ music.muted=!music.muted; }
+function resetMusic(){ music.currentTime=0; music.play(); }
+
+/* NAVIGATION */
+function goPage2(){ page1.style.display="none"; page2.style.display="block"; }
+function goPage3(){
+  page2.style.display="none";
+  page3.style.display="block";
+  for(let i=0;i<30;i++){ createBigHeart(); }
+}
+
+document.querySelector(".memories").onclick=()=>{
+  page3.style.display="none";
+  memoriesPage.style.display="block";
+};
+document.querySelector(".letter").onclick=()=>{
+  page3.style.display="none";
+  letterPage.style.display="block";
+};
+document.querySelector(".why").onclick=()=>{
+  page3.style.display="none";
+  whyPage.style.display="block";
+};
+
+function backToMenu(){
+  memoriesPage.style.display="none";
+  letterPage.style.display="none";
+  whyPage.style.display="none";
+  page3.style.display="block";
+}
+
+/* NO BUTTON MOVE */
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo(){
+  const container = page2.getBoundingClientRect();
+  const btn = noBtn.getBoundingClientRect();
+  const maxX = container.width - btn.width - 20;
+  const maxY = container.height - btn.height - 20;
+  noBtn.style.left=Math.random()*maxX+"px";
+  noBtn.style.top=Math.random()*maxY+"px";
+}
+
+/* FLOAT HEARTS */
+setInterval(()=>{
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="💗";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=Math.random()*20+10+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},600);
+
+/* BIG HEARTS */
+function createBigHeart(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart","big-heart");
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*200+"vw";
+  heart.style.bottom="0px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),3000);
+}
+
+/* COLLAPSIBLE REASONS */
+function toggleReason(card){
+  const content = card.querySelector(".reason-content");
+  content.style.display = content.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
